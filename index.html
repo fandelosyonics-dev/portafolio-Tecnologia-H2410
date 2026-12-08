@@ -1,476 +1,245 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tecnología H2410 | Portafolio Profesional</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #030712;
-            --surface: #0f172a;
-            --surface-hover: #1e293b;
-            --border: #1e293b;
-            --border-hover: #38bdf8;
-            --accent: #38bdf8;
-            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --glow: rgba(56, 189, 248, 0.12);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            line-height: 1.7;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        /* Header Profesional */
-        header {
-            text-align: center;
-            padding: 60px 20px;
-            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 50px;
-            border-radius: 20px;
-        }
-
-        .badge-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--accent);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-        }
-
-        .badge-status span {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--accent);
-        }
-
-        header h1 {
-            font-size: 3.2rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 15px;
-            color: var(--text-main);
-        }
-
-        header h1 span {
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 1.15rem;
-            max-width: 750px;
-            margin: 0 auto;
-        }
-
-        /* Secciones */
-        .section-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin: 60px 0 25px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            letter-spacing: -0.5px;
-        }
-
-        .section-title span {
-            color: var(--accent);
-        }
-
-        /* Grids */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        /* Tarjetas */
-        .card {
-            background-color: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: transparent;
-            transition: background 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: var(--border-hover);
-            box-shadow: 0 20px 40px -15px var(--glow);
-            background-color: var(--surface-hover);
-        }
-
-        .card:hover::before {
-            background: var(--accent-gradient);
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--text-main);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
-
-        .card ul {
-            list-style: none;
-            margin-bottom: 24px;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .card ul li {
-            margin-bottom: 8px;
-            position: relative;
-            padding-left: 18px;
-        }
-
-        .card ul li::before {
-            content: '▪';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-        }
-
-        /* Etiquetas */
-        .tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .tag {
-            background-color: rgba(56, 189, 248, 0.08);
-            color: var(--accent);
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 6px;
-            border: 1px solid rgba(56, 189, 248, 0.15);
-        }
-
-        /* Botones */
-        .btn-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: var(--accent-gradient);
-            color: #030712;
-            font-weight: 700;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            transition: opacity 0.2s, transform 0.1s;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
-        }
-
-        .btn-link:hover {
-            opacity: 0.9;
-            transform: scale(1.02);
-        }
-
-        /* Redes Sociales */
-        .social-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
-
-        .social-card {
-            background-color: var(--surface);
-            border: 1px solid var(--border);
-            padding: 22px;
-            border-radius: 14px;
-            text-align: center;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: block;
-        }
-
-        .social-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-3px);
-            background-color: var(--surface-hover);
-        }
-
-        .social-card .platform {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-
-        .social-card .handle {
-            color: var(--text-main);
-            font-weight: 700;
-            font-size: 1.05rem;
-            transition: color 0.2s;
-        }
-
-        .social-card:hover .handle {
-            color: var(--accent);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            margin-top: 60px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border);
-            padding-top: 30px;
-            font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.4rem;
-            }
-            body {
-                padding: 20px 12px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="Portafolio de Tecnología H2410: desarrollo web, bots de Discord, comunidades Minecraft e infraestructura digital.">
+  <title>Tecnología H2410 — Portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b16;
+      --surface: #101526;
+      --surface-2: #141b2e;
+      --line: rgba(160, 177, 220, .14);
+      --text: #f2f5ff;
+      --muted: #a0abc4;
+      --cyan: #61dcff;
+      --violet: #a58bff;
+      --green: #7cf0bb;
+      --radius: 22px;
+      --max: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 80% -10%, rgba(91, 91, 214, .19), transparent 38%),
+                  radial-gradient(ellipse at 0% 36%, rgba(50, 171, 207, .08), transparent 32%), var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 20; padding: 10px 14px; background: var(--cyan); color: #07101b; border-radius: 9px; font-weight: 700; }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(8, 11, 22, .82); backdrop-filter: blur(16px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font: 700 1rem 'Space Grotesk', sans-serif; letter-spacing: -.03em; }
+    .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; color: #08101a; background: linear-gradient(135deg, var(--cyan), var(--violet)); font-size: .9rem; }
+    .nav-links { display: flex; align-items: center; gap: 25px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 11px; padding: 9px 12px; font: inherit; cursor: pointer; }
+    .hero { position: relative; padding: 100px 0 84px; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; z-index: -1; right: 3%; top: 45px; width: 270px; height: 270px; border: 1px solid rgba(97, 220, 255, .12); border-radius: 50%; box-shadow: 0 0 0 34px rgba(97, 220, 255, .025), 0 0 0 70px rgba(165, 139, 255, .025); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(124, 240, 187, .2); border-radius: 999px; color: #b2f4d3; background: rgba(124, 240, 187, .07); font-size: .82rem; font-weight: 600; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 13px var(--green); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+    h1 { max-width: 820px; margin: 24px 0 18px; font-size: clamp(2.7rem, 7vw, 5.4rem); letter-spacing: -.065em; }
+    .gradient-text { color: transparent; background: linear-gradient(100deg, var(--cyan), #b6a0ff 80%); -webkit-background-clip: text; background-clip: text; }
+    .hero-copy { max-width: 700px; margin-bottom: 30px; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button { min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 17px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: rgba(255,255,255,.035); text-decoration: none; font-weight: 700; font-size: .92rem; transition: transform .2s, border-color .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); border-color: rgba(97,220,255,.55); background: rgba(97,220,255,.08); }
+    .button-primary { border: 0; color: #08101a; background: linear-gradient(110deg, var(--cyan), #a6bdff); box-shadow: 0 10px 32px rgba(97, 220, 255, .15); }
+    .button-primary:hover { background: linear-gradient(110deg, #91e8ff, #c1b1ff); }
+    .hero-note { margin: 30px 0 0; color: #77839e; font-size: .85rem; }
+    .section { padding: 68px 0 18px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 25px; }
+    .section-kicker { margin-bottom: 9px; color: var(--cyan); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.045em; }
+    .section-intro { max-width: 460px; margin-bottom: 2px; color: var(--muted); font-size: .94rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { min-width: 0; display: flex; flex-direction: column; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(20,27,46,.92), rgba(14,19,33,.92)); transition: transform .22s, border-color .22s, box-shadow .22s; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(97,220,255,.32); box-shadow: 0 18px 44px rgba(0,0,0,.22); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+    .icon { width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(165,139,255,.19); border-radius: 14px; background: rgba(165,139,255,.09); font-size: 1.15rem; }
+    .type { color: #99a5c0; font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; }
+    .card h3 { margin: 0 0 10px; font-size: 1.22rem; letter-spacing: -.025em; }
+    .card p { margin-bottom: 17px; color: var(--muted); font-size: .92rem; }
+    .card ul { display: grid; gap: 8px; margin: 0 0 18px; padding-left: 19px; color: var(--muted); font-size: .9rem; }
+    .card li::marker { color: var(--cyan); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: auto 0 18px; padding-top: 3px; }
+    .tag { padding: 4px 9px; border: 1px solid rgba(97,220,255,.13); border-radius: 999px; color: #b7dff0; background: rgba(97,220,255,.055); font-size: .73rem; font-weight: 600; }
+    .card .button { width: 100%; margin-top: 1px; }
+    .text-link { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 5px; color: var(--cyan); font-size: .9rem; font-weight: 700; text-decoration: none; }
+    .text-link:hover { color: #c4f3ff; }
+    .experience-card { position: relative; padding-left: 28px; }
+    .experience-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; border-radius: 3px; background: linear-gradient(var(--cyan), transparent); }
+    .community-card { min-height: 215px; }
+    .social-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .social-card { min-height: 105px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); text-decoration: none; transition: .2s ease; }
+    .social-card:hover { transform: translateY(-3px); border-color: rgba(165,139,255,.45); background: var(--surface-2); }
+    .social-platform { color: var(--muted); font-size: .82rem; }
+    .social-handle { font-weight: 700; overflow-wrap: anywhere; }
+    .contact { margin: 72px 0 40px; padding: clamp(25px, 5vw, 45px); display: flex; align-items: center; justify-content: space-between; gap: 25px; border: 1px solid rgba(97,220,255,.2); border-radius: 25px; background: radial-gradient(ellipse at 100% 0%, rgba(97,220,255,.11), transparent 46%), var(--surface); }
+    .contact h2 { margin-bottom: 9px; }
+    .contact p { max-width: 550px; margin: 0; color: var(--muted); }
+    footer { padding: 23px 0 32px; border-top: 1px solid var(--line); color: #8590a8; font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .back-top { color: var(--muted); text-decoration: none; }
+    .back-top:hover { color: var(--cyan); }
+    @media (max-width: 850px) {
+      .grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero::after { right: -130px; opacity: .7; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--max), calc(100% - 30px)); }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; left: 15px; right: 15px; top: 70px; padding: 12px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--line); border-radius: 15px; background: #101526; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px; }
+      .hero { padding: 72px 0 55px; }
+      .hero::after { width: 180px; height: 180px; top: 130px; right: -105px; }
+      .section { padding-top: 54px; }
+      .section-heading { display: block; }
+      .section-intro { margin-top: 11px; }
+      .grid, .grid-three { grid-template-columns: 1fr; }
+      .card { padding: 22px; }
+      .contact { align-items: flex-start; flex-direction: column; margin-top: 55px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="topbar">
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Tecnología H2410, inicio"><span class="brand-mark" aria-hidden="true">H24</span><span>Tecnología H2410</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#comunidades">Comunidades</a></li>
+        <li><a href="#redes">Redes</a></li>
+      </ul>
+    </nav>
+  </div>
 
-    <div class="container">
-        <!-- HEADER -->
-        <header>
-            <div class="badge-status">
-                <span></span> Disponible para proyectos y desarrollo
-            </div>
-            <h1>Tecnología <span>H2410</span></h1>
-            <p>Desarrollador Web, Arquitecto de Infraestructura de Bots, Administrador de Redes & Creador de Contenido Digital.</p>
-        </header>
+  <main id="contenido">
+    <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
+      <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Disponible para proyectos y desarrollo</div>
+      <h1 id="hero-title">Tecnología con ideas que <span class="gradient-text">conectan.</span></h1>
+      <p class="hero-copy">Soy Tecnología H2410: desarrollo experiencias web, bots de Discord y comunidades digitales. Me enfoco en convertir ideas en proyectos útiles para creadores y jugadores.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↘</span></a>
+        <a class="button" href="#redes">Conectar en redes</a>
+      </div>
+      <p class="hero-note">Desarrollo web · Bots de Discord · Minecraft Java y Bedrock · Comunidades</p>
+    </section>
 
-        <!-- DESARROLLOS WEB -->
-        <h2 class="section-title">💼 <span>Desarrollos Web & Clientes</span></h2>
-        <div class="grid">
-            <div class="card">
-                <div>
-                    <h3>Restauraciones Automotriz</h3>
-                    <p>Desarrollo web corporativo completo y gestión estratégica de redes sociales para impulsar la presencia y conversión digital del negocio.</p>
-                    <div class="tags">
-                        <span class="tag">Desarrollo Web</span>
-                        <span class="tag">Social Media</span>
-                        <span class="tag">Vercel</span>
-                    </div>
-                </div>
-                <a href="https://restauraciones-automotriz.vercel.app" target="_blank" class="btn-link">Visitar Plataforma</a>
-            </div>
+    <section class="section wrap" id="proyectos" aria-labelledby="projects-title">
+      <div class="section-heading"><div><p class="section-kicker">Trabajo seleccionado</p><h2 id="projects-title">Proyectos y desarrollos</h2></div><p class="section-intro">Sitios, herramientas y experiencias digitales en las que participo.</p></div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><span class="icon" aria-hidden="true">🚘</span><span class="type">Desarrollo web</span></div>
+          <h3>Restauraciones Automotriz</h3><p>Sitio web corporativo y gestión estratégica de redes sociales para fortalecer la presencia digital del negocio.</p>
+          <div class="tags"><span class="tag">Desarrollo web</span><span class="tag">Social media</span><span class="tag">Vercel</span></div>
+          <a class="button" href="https://restauraciones-automotriz.vercel.app" target="_blank" rel="noopener noreferrer">Visitar plataforma <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon" aria-hidden="true">🎨</span><span class="type">Diseño y multimedia</span></div>
+          <h3>Luis Alberto Studio</h3><p>Plataforma digital para una agencia independiente de soluciones multimedia, diseño y edición profesional.</p>
+          <div class="tags"><span class="tag">Agencia creativa</span><span class="tag">Branding</span><span class="tag">UI/UX</span></div>
+          <a class="button" href="https://luis-alberto-studio.vercel.app" target="_blank" rel="noopener noreferrer">Visitar plataforma <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
 
-            <div class="card">
-                <div>
-                    <h3>Luis Alberto Studio</h3>
-                    <p>Diseño y construcción de plataforma digital para agencia independiente especializada en soluciones multimedia, diseño y edición profesional.</p>
-                    <div class="tags">
-                        <span class="tag">Agencia Creativa</span>
-                        <span class="tag">Branding</span>
-                        <span class="tag">UI/UX</span>
-                    </div>
-                </div>
-                <a href="https://luis-alberto-studio.vercel.app" target="_blank" class="btn-link">Visitar Plataforma</a>
-            </div>
-        </div>
+    <section class="section wrap" aria-labelledby="bots-title">
+      <div class="section-heading"><div><p class="section-kicker">Automatización y comunidad</p><h2 id="bots-title">Ecosistema de bots</h2></div><p class="section-intro">Herramientas para moderar, organizar y dar vida a servidores de Discord.</p></div>
+      <div class="grid grid-three">
+        <article class="card">
+          <div class="card-top"><span class="icon" aria-hidden="true">🛡️</span><span class="type">En desarrollo activo</span></div>
+          <h3>TecnoGuard</h3><p>Bot de protección y moderación automática para ayudar a defender servidores de ataques masivos.</p>
+          <div class="tags"><span class="tag">Seguridad</span><span class="tag">Anti-raid</span><span class="tag">Moderación</span></div>
+          <a class="button" href="https://discord.com/oauth2/authorize?client_id=1520626581578453092&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer">Agregar bot <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon" aria-hidden="true">📡</span><span class="type">Bot de comunidad</span></div>
+          <h3>TecnoRpg</h3><p>Herramienta centrada en el seguimiento dinámico y la detección de actividad dentro de la comunidad.</p>
+          <div class="tags"><span class="tag">Utilidad</span><span class="tag">Monitoreo</span></div>
+          <a class="button" href="https://discord.com/oauth2/authorize?client_id=1503961810036985938&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer">Agregar bot <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon" aria-hidden="true">🧱</span><span class="type">Herramienta Minecraft</span></div>
+          <h3>Tecno Plantillas</h3><p>Bot para automatizar y organizar la configuración de servidores y comunidades de Minecraft.</p>
+          <div class="tags"><span class="tag">Minecraft</span><span class="tag">Plantillas</span><span class="tag">Comunidad</span></div>
+          <a class="button" href="https://discord.com/oauth2/authorize?client_id=1556029510737068173&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer">Agregar bot <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
 
-        <!-- BOTS DE DISCORD -->
-        <h2 class="section-title">🤖 <span>Ecosistema de Bots de Discord</span></h2>
-        <div class="grid">
-            <div class="card">
-                <div>
-                    <h3>Bot Antiraid TecnoGuard</h3>
-                    <p>Sistema avanzado de ciberseguridad y moderación automática para proteger servidores de Discord contra ataques masivos. <em>(En desarrollo activo)</em></p>
-                    <div class="tags">
-                        <span class="tag">Seguridad</span>
-                        <span class="tag">AntiRaid</span>
-                        <span class="tag">Moderación</span>
-                    </div>
-                </div>
-                <a href="https://discord.com/oauth2/authorize?client_id=1520626581578453092&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" class="btn-link">Agregar Bot</a>
-            </div>
+    <section class="section wrap" id="experiencia" aria-labelledby="experience-title">
+      <div class="section-heading"><div><p class="section-kicker">Experiencia y liderazgo</p><h2 id="experience-title">Construyendo comunidades</h2></div><p class="section-intro">Administración, tecnología y trabajo comunitario dentro del ecosistema digital.</p></div>
+      <div class="grid">
+        <article class="card experience-card"><span class="type">Liderazgo</span><h3>Administración y gestión</h3><p>Participación en proyectos propios y comunidades de Minecraft, gaming y creación digital.</p><ul><li><strong>Fundador / Owner:</strong> Latam Net, TecnoShop, Mx Society, Root Access V2, Vx Imagine y Tecno H2410 Community.</li><li><strong>Staff:</strong> Sylen Mc y Meta Studios.</li></ul><div class="tags"><span class="tag">Fundador</span><span class="tag">Administración</span><span class="tag">Comunidad</span></div></article>
+        <article class="card experience-card"><span class="type">Infraestructura y gaming</span><h3>Servidores Minecraft</h3><p>Experiencia activa en la configuración y gestión de servidores multijugador.</p><ul><li>Jugador y desarrollador activo en Minecraft desde 2025.</li><li>Configuración de servidores, modalidades y redes personalizadas para Latam Net.</li><li>Enfoque en comunidades compatibles con Minecraft Java y Bedrock.</li></ul><div class="tags"><span class="tag">Java y Bedrock</span><span class="tag">Networking</span><span class="tag">Gaming</span></div></article>
+      </div>
+    </section>
 
-            <div class="card">
-                <div>
-                    <h3>TecnoRpg</h3>
-                    <p>Bot inteligente enfocado en el seguimiento dinámico y detección de actividades en tiempo real dentro de la comunidad.</p>
-                    <div class="tags">
-                        <span class="tag">Utilidad</span>
-                        <span class="tag">Monitoreo</span>
-                    </div>
-                </div>
-                <a href="https://discord.com/oauth2/authorize?client_id=1503961810036985938&permissions=8&integration_type=0&scope=bot" target="_blank" class="btn-link">Agregar Bot</a>
-            </div>
+    <section class="section wrap" id="comunidades" aria-labelledby="community-title">
+      <div class="section-heading"><div><p class="section-kicker">Entra y participa</p><h2 id="community-title">Comunidades</h2></div><p class="section-intro">Espacios para jugar, compartir novedades y colaborar.</p></div>
+      <div class="grid grid-three">
+        <article class="card community-card"><div class="card-top"><span class="icon" aria-hidden="true">🌐</span><span class="type">Comunidad</span></div><h3>Mx Society · Root Access V2</h3><p>Comunidad y servidor principal con sistemas de administración y experiencias compartidas.</p><a class="text-link" href="https://discord.gg/vKJH3bCKF8" target="_blank" rel="noopener noreferrer">Unirse al servidor <span aria-hidden="true">↗</span></a></article>
+        <article class="card community-card"><div class="card-top"><span class="icon" aria-hidden="true">🔴</span><span class="type">Minecraft</span></div><h3>Frontera Roja Bmc</h3><p>Servidor de comunidad con temática propia y experiencias para sus integrantes.</p><a class="text-link" href="https://discord.gg/ThfXfBEMBg" target="_blank" rel="noopener noreferrer">Unirse al servidor <span aria-hidden="true">↗</span></a></article>
+        <article class="card community-card"><div class="card-top"><span class="icon" aria-hidden="true">⛏️</span><span class="type">Red de servidores</span></div><h3>Latam Net</h3><p>Red de servidores multijugador con desarrollo activo de modalidades de Minecraft.</p><a class="text-link" href="https://discord.gg/gErdKXN8e3" target="_blank" rel="noopener noreferrer">Unirse al servidor <span aria-hidden="true">↗</span></a></article>
+        <article class="card community-card"><div class="card-top"><span class="icon" aria-hidden="true">⚡</span><span class="type">Comunidad oficial</span></div><h3>Tecnología H2410 Community</h3><p>Espacio para avisos, transmisiones en directo y soporte técnico.</p><a class="text-link" href="https://discord.gg/QqeuZWdwTS" target="_blank" rel="noopener noreferrer">Unirse al servidor <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
 
-            <div class="card">
-                <div>
-                    <h3>Tecno Plantillas</h3>
-                    <p>Herramienta especializada y optimizada para la automatización, gestión y estructuración profesional de servidores de Minecraft.</p>
-                    <div class="tags">
-                        <span class="tag">Minecraft</span>
-                        <span class="tag">Plantillas</span>
-                        <span class="tag">Comunidad</span>
-                    </div>
-                </div>
-                <a href="https://discord.com/oauth2/authorize?client_id=1556029510737068173&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" class="btn-link">Agregar Bot</a>
-            </div>
-        </div>
+    <section class="section wrap" id="redes" aria-labelledby="social-title">
+      <div class="section-heading"><div><p class="section-kicker">Contenido y transmisiones</p><h2 id="social-title">Sígueme en redes</h2></div><p class="section-intro">Novedades, directos y contenido de Tecnología H2410.</p></div>
+      <div class="social-grid">
+        <a class="social-card" href="https://tiktok.com/@tecnologiah2410" target="_blank" rel="noopener noreferrer"><span class="social-platform">TikTok</span><span class="social-handle">@tecnologiah2410 ↗</span></a>
+        <a class="social-card" href="https://www.instagram.com/tecnologiah2410" target="_blank" rel="noopener noreferrer"><span class="social-platform">Instagram</span><span class="social-handle">@tecnologiah2410 ↗</span></a>
+        <a class="social-card" href="https://www.twitch.tv/TECNOLOGIAH2410" target="_blank" rel="noopener noreferrer"><span class="social-platform">Twitch</span><span class="social-handle">TECNOLOGIAH2410 ↗</span></a>
+        <a class="social-card" href="https://kick.com/tecnologia-h2410" target="_blank" rel="noopener noreferrer"><span class="social-platform">Kick</span><span class="social-handle">tecnologia-h2410 ↗</span></a>
+      </div>
+    </section>
 
-        <!-- TRAYECTORIA Y LIDERAZGO -->
-        <h2 class="section-title">⚡ <span>Trayectoria, Liderazgo & Servidores</span></h2>
-        <div class="grid">
-            <div class="card">
-                <div>
-                    <h3>Roles de Liderazgo & Staff</h3>
-                    <p>Gestión administrativa y posicionamiento estratégico en proyectos destacados:</p>
-                    <ul>
-                        <li><strong>Owner Fundador:</strong> Latam Net, TecnoShop, Mx Society | Root Access V2, Vx Imagine y Tecno H2410 Community.</li>
-                        <li><strong>Staff Activo:</strong> Sylen Mc y Meta Studios.</li>
-                    </ul>
-                    <div class="tags">
-                        <span class="tag">Fundador</span>
-                        <span class="tag">Administración</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3>Infraestructura & Gaming</h3>
-                    <p>Experiencia técnica aplicada en el ecosistema de servidores multijugador:</p>
-                    <ul>
-                        <li>Jugador y desarrollador activo en el ecosistema de Minecraft desde 2025.</li>
-                        <li>Configuración experta de servidores, modalidades y redes personalizadas bajo la red Latam Net.</li>
-                    </ul>
-                    <div class="tags">
-                        <span class="tag">Minecraft Java/Bedrock</span>
-                        <span class="tag">Networking</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- COMUNIDADES PROPIAS -->
-        <h2 class="section-title">👑 <span>Comunidades Propias</span></h2>
-        <div class="grid">
-            <div class="card">
-                <div>
-                    <h3>Mx Society | Root Access V2</h3>
-                    <p>Comunidad y servidor principal gestionado con arquitecturas y sistemas avanzados de administración.</p>
-                </div>
-                <a href="https://discord.gg/vKJH3bCKF8" target="_blank" class="btn-link">Unirse al Servidor</a>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3>Frontera Roja Bmc</h3>
-                    <p>Servidor de comunidad activa enfocado en temáticas exclusivas y experiencias compartidas.</p>
-                </div>
-                <a href="https://discord.gg/ThfXfBEMBg" target="_blank" class="btn-link">Unirse al Servidor</a>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3>Latam Net</h3>
-                    <p>Red principal de servidores multijugador y desarrollo activo de modalidades de Minecraft.</p>
-                </div>
-                <a href="https://discord.gg/gErdKXN8e3" target="_blank" class="btn-link">Unirse al Servidor</a>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3>Tecnología H2410 Community</h3>
-                    <p>Centro de operaciones oficial para avisos, transmisiones en directo y soporte técnico directo.</p>
-                </div>
-                <a href="https://discord.gg/QqeuZWdwTS" target="_blank" class="btn-link">Unirse al Servidor</a>
-            </div>
-        </div>
-
-        <!-- REDES SOCIALES -->
-        <h2 class="section-title">📡 <span>Presencia Digital & Streaming</span></h2>
-        <div class="social-grid">
-            <a href="https://tiktok.com/@tecnologiah2410" target="_blank" class="social-card">
-                <span class="platform">TikTok</span>
-                <span class="handle">@tecnologiah2410</span>
-            </a>
-            <a href="https://www.instagram.com/tecnologiah2410" target="_blank" class="social-card">
-                <span class="platform">Instagram</span>
-                <span class="handle">@tecnologiah2410</span>
-            </a>
-            <a href="https://www.twitch.tv/TECNOLOGIAH2410" target="_blank" class="social-card">
-                <span class="platform">Twitch</span>
-                <span class="handle">TECNOLOGIAH2410</span>
-            </a>
-            <a href="https://kick.com/tecnologia-h2410" target="_blank" class="social-card">
-                <span class="platform">Kick</span>
-                <span class="handle">tecnologia-h2410</span>
-            </a>
-        </div>
-
-        <footer>
-            <p>© 2026 TECNOLOGIA H2410 Derechos Reservados ®</p>
-        </footer>
-    </div>
-
+    <section class="contact wrap" aria-labelledby="contact-title"><div><p class="section-kicker">¿Tienes una idea?</p><h2 id="contact-title">Hagamos algo interesante.</h2><p>Explora mis proyectos o contáctame a través de mis redes para conversar sobre una colaboración.</p></div><a class="button button-primary" href="#redes">Encontrarme en redes <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer><div class="footer-inner wrap"><span>© <span id="year">2026</span> Tecnología H2410. Todos los derechos reservados.</span><a class="back-top" href="#inicio">Volver arriba ↑</a></div></footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      navLinks.classList.toggle('open', !isOpen);
+    });
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('open');
+      }
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
